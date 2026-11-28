@@ -1,0 +1,70 @@
+# ===== Secretos y credenciales (NUNCA versionar) =====
+wp-config.php
+**/wp-config.php
+!wp-config-sample.php
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+*.rdp
+auth.json
+.htpasswd
+
+# ===== Dumps de base de datos (contienen claves y datos personales de formularios) =====
+*.sql
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.db
+*.dump
+*.bak
+
+# ===== Backups de WordPress y archivos comprimidos =====
+*.wpress
+ai1wm-backups/
+**/wp-content/ai1wm-backups/
+**/wp-content/backup*/
+**/wp-content/updraft/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+__MACOSX/
+
+# ===== Copia completa del sitio WordPress de la agencia (solo referencia local) =====
+solquisa-site/
+Solquisa-site-db/
+wp-admin/
+wp-includes/
+**/wp-content/cache/
+**/wp-content/uploads/unlimited_elements_cache/
+**/wp-content/upgrade/
+*.log
+debug.log
+
+# ===== Binarios pesados (video/audio/diseño) =====
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.psd
+*.ai
+*.iso
+
+# ===== Sistema / editores / dependencias =====
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.vscode/
+.idea/
+.claude/settings.local.json
