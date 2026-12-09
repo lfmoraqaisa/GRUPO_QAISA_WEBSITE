@@ -1,0 +1,127 @@
+/*
+  MAQUETACIÓN: dónde va cada bloque dentro de su sección.
+  Esto NO se pega en Squarespace: equivale a arrastrar y acomodar los bloques
+  en la cuadrícula de Fluid Engine (columnas, anchos, márgenes).
+*/
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.grid-hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:26px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+/* Inicio · hero */
+.hero-a{min-height:420px;color:#fff;padding:clamp(28px,4vw,54px);display:flex;flex-direction:column;justify-content:center}
+.hero-a>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,46,100,.94) 0%,rgba(31,61,132,.78) 55%,rgba(31,61,132,.35) 100%);z-index:1}
+.hero-a>*:not(img){position:relative;z-index:2;max-width:560px}
+.hero-a h1{text-transform:uppercase;color:#fff;font-size:clamp(28px,3.4vw,42px)}
+.hero-a p{font-size:18px}
+.hero-b{background:var(--azul);color:#fff;padding:clamp(28px,3.4vw,46px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.hero-b h2{color:#fff;text-transform:uppercase;font-size:clamp(24px,2.4vw,32px)}
+.hero-b em{font-weight:700;font-style:italic;display:block;margin-top:6px}
+
+/* Inicio · categorías */
+.titulo-verde{color:var(--verde);text-align:center;text-transform:uppercase;margin-bottom:34px}
+
+/* Inicio · quiénes somos */
+.quienes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:28px;overflow:hidden}
+.quienes-texto{background:var(--verde-claro);color:#fff;padding:clamp(28px,4vw,56px)}
+.quienes-texto h2{color:#fff;text-transform:uppercase}
+.quienes-texto p{font-size:17px}
+.quienes>img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.somos-parte{display:flex;align-items:center;gap:14px;margin-top:18px;font-weight:600}
+.somos-parte img{height:44px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
+
+/* Formulario sobre azul */
+.form-azul{background:var(--azul);color:#fff}
+.form-azul .content{max-width:860px}
+.form-azul h2{color:#fff;text-transform:uppercase;text-align:center}
+.form-azul .intro{text-align:center;margin-bottom:30px}
+
+/* Línea: intro */
+.intro-linea{max-width:780px;margin:0 auto;text-align:center;font-size:19px}
+.sublineas-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.sublineas-nav a{border:1.5px solid var(--linea);color:var(--linea);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600;font-size:15px}
+.sublineas-nav a:hover{background:var(--linea);color:#fff}
+.seccion-gris{background:var(--suave)}
+.seccion-gris .summary-thumbnail-container{background:#fff}
+
+/* Footer */
+.footer-grid{max-width:var(--ancho);margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start}
+.footer-logo img{width:170px}
+.footer-logo p{margin:16px 0 8px;font-size:17px}
+.footer-logo .gq{width:150px}
+.footer-texto{font-size:17px;line-height:1.5}
+.iconos{display:flex;gap:12px;margin-top:20px}
+.iconos a,.contacto-lista .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;background:var(--verde)}
+.iconos svg,.contacto-lista svg{width:19px;height:19px;fill:#fff}
+.contacto-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:16px}
+.contacto-lista li{display:flex;align-items:center;gap:14px}
+.contacto-lista a{text-decoration:none}
+.legal{max-width:var(--ancho);margin:36px auto 0;border-top:1px solid #d9d6cd;padding-top:16px;font-size:13px;color:#5c6478;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Ficha de producto */
+.migas{font-size:15px;margin-bottom:26px}
+.migas a{color:var(--linea);text-decoration:none;font-weight:600}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.ficha-img{background:var(--suave);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center}
+.ficha-img img{width:68%;max-height:82%;object-fit:contain}
+.ficha h1{color:var(--linea);text-transform:uppercase;margin-top:14px}
+.ficha .desc{font-size:19px}
+.datos{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:16px}
+.datos li{display:flex;gap:10px;border-bottom:1px solid #e3e7ee;padding-bottom:10px}
+.datos b{min-width:120px;color:var(--pizarra)}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Contacto */
+.contacto-hero{color:#fff}
+.contacto-hero .section-background::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(23,46,100,.95),rgba(31,61,132,.8))}
+.contacto-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contacto-hero h1{color:#fff;text-transform:uppercase}
+.contacto-hero .contacto-lista{margin-top:26px;font-size:17px}
+.tarjeta-form{background:#fff;color:var(--texto);border-radius:28px;padding:clamp(22px,3vw,38px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.tarjeta-form h2{font-size:24px;color:var(--azul)}
+.gracias-msg{display:none;text-align:center;padding:30px 10px}
+.gracias-msg h2{color:var(--verde)}
+.enviado .gracias-msg{display:block}
+.enviado form{display:none}
+
+.conteo-linea{text-align:center;color:var(--linea);font-weight:700;margin:10px 0 0}
+
+/* Menú: carpeta Productos con grupos y buscador */
+.folder-grupo{margin-top:8px;padding:12px 20px 4px;border-top:1px solid rgba(255,255,255,.14);color:#9CD36B;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.header-search{margin-left:6px}
+
+/* Nuestros productos */
+.grid-tarjetas{gap:30px}
+.tarjeta-linea{display:flex;flex-direction:column;align-items:center}
+.tarjeta-linea p{font-size:16px;flex:1}
+.mosaico-frase{aspect-ratio:16/9}
+
+/* Soluciones químicas: 3 pasos */
+.pasos-maquila{margin-top:40px;text-align:center}
+.pasos-maquila>div{background:#fff;border-radius:24px;padding:30px 24px}
+.pasos-maquila span{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--linea);color:#fff;font-weight:700;font-size:20px;margin-bottom:12px}
+.pasos-maquila h3{color:var(--linea)}
+
+/* Ficha */
+.volver{color:var(--linea);font-weight:600;text-decoration:none}
+
+/* Buscador */
+.buscador-form{max-width:640px;margin:0 auto 22px;position:relative}
+.buscador-form input{width:100%;font:500 19px "Quicksand",sans-serif;padding:16px 60px 16px 24px;border-radius:999px;border:2px solid #E4EBEF;background:#F6F8FA}
+.buscador-form input:focus{outline:none;border-color:var(--verde);background:#fff}
+.buscador-form .lupa{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+.buscador-form svg{width:22px;height:22px;fill:#fff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.chip{font:600 14px "Quicksand",sans-serif;border:1.5px solid var(--linea,var(--azul));color:var(--linea,var(--azul));background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.activo,.chip:hover{background:var(--linea,var(--azul));color:#fff}
+.conteo{text-align:center;color:var(--pizarra);margin-bottom:30px}
+#resultados .etiqueta-linea{font-size:12px;margin-bottom:8px}
+
+@media(max-width:800px){
+  .grid-hero,.quienes,.grid-2,.ficha,.contacto-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .header-search{margin:10px 0 0;width:100%}
+  .footer-grid{grid-template-columns:1fr;gap:26px}
+  .hero-a{min-height:360px}
+}
+@media(max-width:480px){.grid-3{grid-template-columns:1fr}}

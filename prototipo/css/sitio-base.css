@@ -1,0 +1,99 @@
+/*
+  SITIO BASE: imita lo que Squarespace 7.1 hace solo.
+  Esto NO se pega en Squarespace. Equivale a configurar:
+    Diseño › Estilos del sitio › Fuentes  : Encabezados Quicksand 500, Párrafos Quicksand 400
+    Diseño › Estilos del sitio › Colores  : paleta de abajo
+    Diseño › Estilos del sitio › Botones  : forma píldora, Quicksand 600
+  Las clases (page-section, header-nav-item, summary-item, sqs-block-button-element,
+  form-wrapper, field-element...) son las mismas que genera Squarespace, para que
+  squarespace-custom.css funcione igual allá.
+*/
+:root{
+  color-scheme:light;
+  --azul:#1F3D84; --azul-osc:#172E64; --pizarra:#324A6D;
+  --verde:#63B12B; --verde-claro:#82C15C;
+  --crema:#F3F2EE; --suave:#F6F8FA; --input:#E4EBEF;
+  --texto:#1d2433;
+  --lavanderia:#D32853; --habitaciones:#0E78B2; --cocinas:#E86E00;
+  --lecheria:#859923; --sanibirra:#CB9400; --especialidades:#3F227C;
+  --ancho:1180px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--texto);font:400 17px/1.6 "Quicksand",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Quicksand",sans-serif;font-weight:500;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,48px)}
+h2{font-size:clamp(26px,3.2vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+
+/* Secciones (cada .page-section es una sección de Squarespace) */
+.page-section{position:relative;padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.content{max-width:var(--ancho);margin:0 auto}
+.section-background{position:absolute;inset:0;z-index:0;overflow:hidden}
+.section-background img{width:100%;height:100%;object-fit:cover}
+.page-section>.content{position:relative;z-index:1}
+.centrado{text-align:center}
+
+/* Botones nativos */
+.sqs-block-button-element{display:inline-block;padding:13px 28px;border-radius:999px;font:600 16px/1.2 "Quicksand",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:filter .2s}
+.sqs-block-button-element:hover{filter:brightness(1.08)}
+.sqs-block-button-element:focus-visible{outline:3px solid #9cd36b;outline-offset:2px}
+.sqs-button-element--primary{background:var(--verde);color:#fff}
+.sqs-button-element--secondary{background:var(--azul);color:#fff}
+.sqs-button-element--tertiary{background:#fff;color:var(--azul)}
+
+/* Header nativo: logo centrado arriba, navegación debajo */
+.header-top{display:flex;justify-content:center;padding:18px 16px 14px;background:#fff}
+.header-title-logo img{height:86px;width:auto}
+.header-nav{background:var(--azul-osc)}
+.header-nav-list{max-width:var(--ancho);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 28px;padding:12px 18px;list-style:none}
+.header-nav-item>a{color:#fff;text-decoration:none;font-size:17px;padding:6px 0;display:inline-block;border-bottom:2px solid transparent}
+.header-nav-item--active>a,.header-nav-item>a:hover{border-color:#fff}
+.header-nav-folder{position:relative}
+.header-nav-folder-content{display:none;position:absolute;top:100%;left:-18px;min-width:280px;background:var(--azul-osc);padding:10px 0;list-style:none;margin:0;z-index:20;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.header-nav-folder:hover .header-nav-folder-content,.header-nav-folder:focus-within .header-nav-folder-content{display:block}
+.header-nav-folder-content a{display:block;color:#fff;text-decoration:none;padding:9px 20px}
+.header-nav-folder-content a:hover{background:rgba(255,255,255,.08)}
+.burger{display:none}
+
+/* Bloque Resumen (Summary) en cuadrícula */
+.summary-item-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 36px}
+.summary-item{text-align:center;text-decoration:none;color:inherit;display:block}
+.summary-thumbnail-container{aspect-ratio:1/1;display:grid;place-items:center;background:#fff;margin-bottom:14px}
+.summary-thumbnail-container img{max-height:88%;width:auto;object-fit:contain}
+.summary-title{font-size:20px;font-weight:500;margin:0 0 6px}
+.summary-excerpt{font-size:16px;line-height:1.5;margin:0}
+
+/* Formulario nativo */
+.form-wrapper form{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.field-element{width:100%;font:400 16px "Quicksand",sans-serif;padding:13px 16px;border-radius:12px;border:1px solid transparent;background:var(--input);color:var(--texto)}
+.field-element:focus{outline:2px solid var(--verde);background:#fff}
+.form-item{display:flex;flex-direction:column;gap:6px}
+.form-item label{font-size:15px;font-weight:600}
+.form-item.full{grid-column:1/-1}
+textarea.field-element{min-height:120px;resize:vertical}
+.form-submit-button{grid-column:1/-1;justify-self:center}
+
+/* Footer */
+.footer-sections{background:var(--crema);padding:56px max(5vw,18px) 30px}
+
+/* Móvil: menú hamburguesa nativo de Squarespace */
+@media(max-width:800px){
+  .header-title-logo img{height:64px}
+  .burger{display:block;background:none;border:0;color:#fff;font:600 16px "Quicksand";padding:12px 18px;width:100%;text-align:left;cursor:pointer}
+  .header-nav-list{display:none;flex-direction:column;align-items:flex-start;gap:0;padding:0 18px 14px}
+  .header-nav.open .header-nav-list{display:flex}
+  .header-nav-folder-content{display:block;position:static;box-shadow:none;padding:0 0 6px 12px;min-width:0}
+  .summary-item-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+  .form-wrapper form{grid-template-columns:1fr}
+}
+@media(max-width:480px){.summary-item-list{grid-template-columns:1fr}}
+
+/* Aviso de prototipo (no existe en Squarespace) */
+.proto-bar{background:#111;color:#ddd;font:500 13px/1.4 "Montserrat",sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.proto-bar a{color:#fff}
+.proto-bar b{color:#9cd36b;font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

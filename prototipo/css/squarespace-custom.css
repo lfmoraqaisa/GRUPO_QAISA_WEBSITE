@@ -1,0 +1,114 @@
+/* =====================================================================
+   SOLQUISA · CSS PERSONALIZADO PARA SQUARESPACE 7.1
+   Se pega tal cual en: Diseño (o Sitio web) › CSS personalizado.
+   Requiere un plan que permita CSS personalizado (Core o superior).
+
+   Antes de pegar, reemplazar los ID de página:
+     #collection-INICIO, #collection-LAVANDERIA, #collection-CONTACTO, etc.
+   por los reales. Cada página de Squarespace tiene en <body> un id
+   "collection-xxxxxxxx": se ve con clic derecho › Inspeccionar en la página
+   publicada, o con la extensión de Chrome "Squarespace ID Finder".
+   En el prototipo esos ID se llaman igual que aquí para que funcione.
+   ===================================================================== */
+
+/* ---------- 1. Color por línea ---------------------------------------- */
+/* Cada página de línea define su color; el resto del CSS lo reutiliza.   */
+#collection-INICIO, #collection-CONTACTO, #collection-PRODUCTOS,
+#collection-BUSCAR, #collection-GRACIAS, #collection-CATALOGO { --linea: #1F3D84; }
+#collection-LAVANDERIA, #collection-DESMANCHADORES { --linea: #D32853; }
+#collection-HABITACIONES, #collection-LIMPIEZA { --linea: #0E78B2; }
+#collection-COCINAS, #collection-PARRILLAS { --linea: #E86E00; }
+#collection-LECHERIA { --linea: #859923; }
+#collection-SANIBIRRA { --linea: #CB9400; }
+#collection-SOLUCIONES { --linea: #3F227C; }
+
+/* Fichas y resultados del buscador: Squarespace pone en cada entrada la clase
+   category-<categoría>. Las categorías del blog Catálogo se llaman igual que aquí. */
+.category-lavanderia, .category-desmanchadores { --linea: #D32853; }
+.category-habitaciones, .category-limpieza { --linea: #0E78B2; }
+.category-cocinas, .category-parrillas { --linea: #E86E00; }
+.category-lecheria { --linea: #859923; }
+.category-sanibirra { --linea: #CB9400; }
+
+/* ---------- 2. Barra de navegación azul marino ------------------------ */
+.header-nav { background: #172E64; }
+
+/* ---------- 3. Banner de línea: texto blanco sobre la foto ------------ */
+.banner-linea { min-height: clamp(260px, 32vw, 460px); display: flex; align-items: center; color: #fff; }
+.banner-linea .content { width: 100%; }
+.banner-linea .texto-banner { margin: 0 auto; max-width: 620px; text-align: center; }
+.banner-linea h1 { text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.banner-linea p { font-size: 19px; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+/* Banners con los galones a la derecha: el texto va a la izquierda. */
+.banner-linea.texto-izquierda .texto-banner { margin-left: 0; text-align: left; max-width: 540px; }
+
+/* ---------- 4. Título de sublínea con línea divisoria ------------------ */
+.titulo-sublinea { text-align: center; color: var(--linea); text-transform: uppercase; margin: 0 auto 36px; max-width: 900px; }
+.titulo-sublinea::after { content: ""; display: block; height: 2px; background: var(--linea); margin: 18px auto 0; width: min(640px, 80%); }
+
+/* ---------- 5. Tarjetas de producto (bloque Resumen) ------------------ */
+.summary-title { color: var(--linea); text-transform: uppercase; letter-spacing: .01em; }
+.summary-thumbnail-container { border-radius: 22px; background: #F6F8FA; transition: transform .25s; }
+.summary-item:hover .summary-thumbnail-container { transform: translateY(-4px); }
+
+/* ---------- 6. Esquinas redondeadas y mosaicos de Inicio -------------- */
+.tarjeta { border-radius: 28px; overflow: hidden; position: relative; }
+.mosaico { display: grid; place-items: center; aspect-ratio: 2 / 1; border-radius: 24px; overflow: hidden; position: relative; color: #fff; text-decoration: none; }
+.mosaico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mosaico::before { content: ""; position: absolute; inset: 0; background: var(--tono); opacity: .72; z-index: 1; }
+.mosaico span { position: relative; z-index: 2; font-weight: 700; font-size: clamp(17px, 1.8vw, 22px); text-transform: uppercase; text-align: center; line-height: 1.15; padding: 0 12px; }
+.mosaico:hover img { transform: scale(1.05); }
+
+/* ---------- 7. Banda "Obtenga asesoría" (sección guardada) ------------ */
+.banda-cta .section-background::after { content: ""; position: absolute; inset: 0; background: rgba(31, 61, 132, .82); }
+.banda-cta { color: #fff; text-align: center; }
+.banda-cta h2 { color: #fff; font-size: clamp(22px, 2.6vw, 32px); font-weight: 400; }
+.banda-cta h2 strong { font-weight: 700; }
+
+/* ---------- 8. Footer de Solquisa (sección guardada) ------------------ */
+.footer-solquisa { font-family: "Montserrat", sans-serif; color: #1F3D84; }
+.footer-solquisa .iconos a { background: #63B12B; }
+
+/* ---------- 9. Formularios: campos grises y redondeados --------------- */
+.form-wrapper .field-element { border-radius: 12px; background: #E4EBEF; border: 0; }
+.formulario-oscuro .form-item label { color: #fff; }
+
+/* ---------- 10. Ficha de producto (entrada de la colección Catálogo) -- */
+/* Oculta fecha, autor y navegación de blog en las fichas.               */
+.blog-item-top-wrapper .blog-meta-section,
+.blog-item-author-profile-wrapper,
+.blog-item-comments,
+.item-pagination { display: none !important; }
+.etiqueta-linea { display: inline-block; color: #fff; background: var(--linea); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 600; }
+
+/* ---------- 11. Botón flotante de WhatsApp (va con la Inyección de código) */
+.wa-flotante { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); z-index: 99; }
+.wa-flotante svg { width: 30px; height: 30px; fill: #fff; }
+
+/* ---------- 12. Buscador dentro del menú -------------------------------- */
+.header-search form { display: flex; align-items: center; background: #E4EBEF; border-radius: 999px; padding: 3px 3px 3px 16px; }
+.header-search input { border: 0; background: transparent; font: 500 15px "Quicksand", sans-serif; width: 130px; color: #1d2433; outline: none; }
+.header-search button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #63B12B; display: grid; place-items: center; cursor: pointer; }
+.header-search svg { width: 18px; height: 18px; fill: #fff; }
+
+/* ---------- 13. Tarjetas de "Nuestros productos" ----------------------- */
+.tarjeta-linea { background: #fff; border-radius: 26px; padding: 18px 18px 26px; text-align: center; box-shadow: 0 10px 30px rgba(23, 46, 100, .08); }
+.tarjeta-linea .tl-img { display: block; width: 100%; }
+.tarjeta-linea .tl-img img { border-radius: 18px; aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
+.tarjeta-linea h3 { color: var(--linea); margin-top: 18px; }
+.tarjeta-linea .tl-boton { background: var(--linea); color: #fff; }
+.mosaico-frase span { text-transform: none; font-size: clamp(17px, 1.6vw, 21px); }
+
+/* ---------- 14. Página de Gracias ---------------------------------------- */
+#collection-GRACIAS .gracias-hero { min-height: min(72vh, 680px); display: flex; align-items: center; color: #fff; }
+#collection-GRACIAS .gracias-hero .section-background::after { content: ""; position: absolute; inset: 0; background: rgba(23, 46, 100, .78); }
+#collection-GRACIAS .logo-blanco { width: 190px; margin: 0 auto 26px; filter: brightness(0) invert(1); }
+#collection-GRACIAS .gracias-hero h1 { color: #fff; text-transform: uppercase; }
+#collection-GRACIAS .gracias-hero h1::after { content: ""; display: block; width: 90px; height: 3px; background: #63B12B; margin: 18px auto 0; }
+#collection-GRACIAS .gracias-hero p { font-size: 19px; max-width: 640px; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 800px) {
+  .mosaico { aspect-ratio: 16 / 9; }
+  .banner-linea.texto-izquierda .texto-banner { margin: 0 auto; text-align: center; }
+  .header-search input { width: 100%; }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solquisa · Sector hotelero (prototipo)</title>
+<meta name="claude:search" content="Prototipo estático del sitio de Solquisa (productos químicos de limpieza industrial de Grupo Qaisa) preparado para reconstruirse en Squarespace 7.1: inicio, nuestros productos, 8 líneas con sus 110 productos, ficha de producto, buscador, soluciones químicas, sector hotelero con formulario de 2 pasos, contacto y páginas de gracias.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=Quicksand:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio-base.css"><link rel="stylesheet" href="css/maquetacion.css"><link rel="stylesheet" href="css/squarespace-custom.css"><link rel="stylesheet" href="css/hoteleria.css">
+</head><body id="collection-HOTELERIA">
+<div class="proto-bar"><b>Prototipo local · no es el sitio real</b><a href="index.html">Inicio Solquisa</a><a href="hoteleria.html">Sector hotelero</a><a href="gracias-hoteleria.html">Gracias hotelería</a></div>
+<header class="h-header"><div class="h-wrap">
+ <a href="hoteleria.html" class="h-logo"><img src="img/logo-solquisa.png" alt="Solquisa"></a>
+ <nav class="h-anclas"><a href="#areas">Áreas</a><a href="#para-usted">¿Es para usted?</a><a href="#proceso">Proceso</a></nav>
+ <a class="h-boton" href="hoteleria.html#formulario">Solicitar asesoría</a>
+</div></header>
+<main>
+<section class="h-hero"><div class="h-wrap h-hero-grid">
+ <div>
+  <span class="h-eyebrow">Sector hotelero</span>
+  <h1>Soluciones profesionales de limpieza para hoteles que necesitan resultados consistentes</h1>
+  <p class="h-lead">Productos y asesoría para lavandería, habitaciones, cocina y áreas comunes, según las necesidades de su operación.</p>
+  <ul class="h-checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Asesoría técnica</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Rendimiento según uso</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Abastecimiento recurrente</li></ul>
+ </div>
+ <div class="h-form" id="formulario">
+ <div class="h-progreso"><span id="h-paso">PASO 1 DE 2</span><span id="h-etapa">SU OPERACIÓN</span></div>
+ <div class="h-barra"><i id="h-barra" style="width:50%"></i></div>
+ <form id="h-form" novalidate>
+  <fieldset id="paso1"><legend><h2>Conozcamos su operación</h2><p>Responda unas preguntas rápidas para ofrecerle una mejor asesoría.</p></legend>
+   <div class="h-campo"><label for="h-tipo">¿Qué tipo de operación representa? *</label><select id="h-tipo" required><option value="" disabled selected>Seleccione una opción</option><option>Hotel / Resort</option><option>Hotel boutique</option><option>Grupo hotelero / varias propiedades</option><option>Restaurante / cocina industrial</option><option>Otra empresa</option></select></div>
+   <div class="h-campo"><label for="h-hab">¿Cuántas habitaciones tiene aproximadamente la propiedad? *</label><select id="h-hab" required><option value="" disabled selected>Seleccione una opción</option><option>Menos de 20</option><option>20–49</option><option>50–99</option><option>100–199</option><option>200 o más</option><option>No aplica</option></select></div>
+   <div class="h-campo"><label for="h-nec">¿Cuál es su principal necesidad? *</label><select id="h-nec" required><option value="" disabled selected>Seleccione una opción</option><option>Lavandería</option><option>Habitaciones / Housekeeping</option><option>Cocina / desengrase</option><option>Limpieza y desinfección</option><option>Varias áreas</option><option>Otra</option></select></div>
+   <button type="button" class="h-enviar" id="h-continuar">Continuar →</button>
+  </fieldset>
+  <fieldset id="paso2" hidden><legend><h2>¿Con quién podemos conversar?</h2><p>Compártanos sus datos y nuestro equipo revisará las necesidades de su operación.</p></legend>
+   <div class="h-campo"><label for="h-nombre">Nombre *</label><input id="h-nombre" type="text" placeholder="Nombre y apellido" required autocomplete="name"></div>
+   <div class="h-campo"><label for="h-empresa">Hotel / Empresa *</label><input id="h-empresa" type="text" placeholder="Nombre de la empresa" required autocomplete="organization"></div>
+   <div class="h-campo"><label for="h-tel">Teléfono *</label><input id="h-tel" type="tel" placeholder="+506 0000 0000" required autocomplete="tel"></div>
+   <div class="h-campo"><label for="h-correo">Correo electrónico *</label><input id="h-correo" type="email" placeholder="nombre@empresa.com" required autocomplete="email"></div>
+   <button type="submit" class="h-enviar">Solicitar asesoría</button>
+   <button type="button" class="h-volver" id="h-volver">← Volver al paso anterior</button>
+   <p class="h-privacidad">Usamos sus datos únicamente para contactarlo sobre esta solicitud. Consulte la <a href="#">política de privacidad</a>.</p>
+  </fieldset>
+ </form>
+</div>
+</div></section>
+<section class="h-logos"><div class="h-wrap"><p class="h-eyebrow centrado">Operaciones hoteleras que trabajan con Solquisa</p>
+ <div class="h-logos-grid"><span>Logo de cliente</span><span>Logo de cliente</span><span>Logo de cliente</span><span>Logo de cliente</span></div></div></section>
+<section class="h-sec"><div class="h-wrap">
+ <span class="h-eyebrow">Por qué Solquisa</span>
+ <h2>No vendemos un producto suelto. Resolvemos la limpieza de una operación completa.</h2>
+ <p class="h-lead">Un hotel consume en lavandería, habitaciones, cocina y áreas comunes al mismo tiempo. Trabajamos sobre ese conjunto, no sobre una compra aislada.</p>
+ <div class="h-3col">
+  <div class="h-pilar"><b>01</b><h3>Mejor rendimiento</h3><p>Soluciones según las necesidades de uso y operación: el tipo de suciedad, el equipo disponible y el área donde se aplica. El criterio es el resultado en operación, no el precio por litro.</p></div>
+  <div class="h-pilar"><b>02</b><h3>Asesoría técnica</h3><p>Acompañamiento para seleccionar y utilizar correctamente los productos, incluyendo dosificación y uso por parte del personal de housekeeping y lavandería.</p></div>
+  <div class="h-pilar"><b>03</b><h3>Abastecimiento para operación profesional</h3><p>Enfoque en necesidades recurrentes. Una sola conversación cubre todas las áreas de consumo de la propiedad, en lugar de un pedido distinto por cada una.</p></div>
+ </div></div></section>
+<section class="h-sec h-suave" id="areas"><div class="h-wrap">
+ <span class="h-eyebrow">Soluciones por área</span>
+ <h2>Cada área del hotel tiene una exigencia distinta</h2>
+ <div class="h-4col"><div class="h-area" style="--acento:#D32853"><h3>Lavandería</h3><ul><li>Ropa de cama y toallas</li><li>Mantelería de restaurante</li><li>Desmanchado y blanqueo</li><li>Neutralizado y suavizado</li></ul><a href="lavanderia.html">Ver productos →</a></div><div class="h-area" style="--acento:#0E78B2"><h3>Habitaciones</h3><ul><li>Limpieza multiuso</li><li>Baños y sanitarios</li><li>Vidrios y superficies</li><li>Aromatización</li></ul><a href="habitaciones.html">Ver productos →</a></div><div class="h-area" style="--acento:#E86E00"><h3>Cocina</h3><ul><li>Desengrase de campanas</li><li>Pisos antideslizantes</li><li>Lavado de loza</li><li>Superficies en contacto con alimentos</li></ul><a href="cocinas.html">Ver productos →</a></div><div class="h-area" style="--acento:#76B043"><h3>Áreas comunes y sanitización</h3><ul><li>Lobby y pasillos</li><li>Pisos de alto tránsito</li><li>Zonas húmedas y piscina</li><li>Desinfección de superficies</li></ul><a href="limpieza-desinfeccion.html">Ver productos →</a></div></div></div></section>
+<section class="h-sec" id="para-usted"><div class="h-wrap h-2col">
+ <div>
+  <span class="h-eyebrow">Antes de escribirnos</span>
+  <h2>¿Esta asesoría es para su operación?</h2>
+  <p class="h-lead">Preferimos decirlo de entrada. Así usted no pierde tiempo y nosotros llegamos preparados a la conversación.</p>
+  <div class="h-listas">
+   <div><h3>Sí, si su operación es</h3><ul class="h-si"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Hotel, resort u hotel boutique</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Grupo hotelero con varias propiedades</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Propiedad con lavandería propia</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Hotel con restaurante y cocina</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>Una operación que compra limpieza de forma recurrente</li></ul></div>
+   <div><h3>Quizá todavía no, si</h3><ul class="h-no"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg>Busca un solo producto por una única vez</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg>Necesita una cotización inmediata sin revisar la operación</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg>Es consumo doméstico o de una casa de habitación</li></ul></div>
+  </div>
+  <p class="h-nota">Si su caso está en la segunda columna igual puede escribirnos: lo orientamos y le indicamos el canal correcto. Esta página está pensada para operaciones con consumo recurrente.</p>
+ </div>
+ <figure class="h-foto"><span>Foto pendiente</span><figcaption>Lavandería hotelera en operación: equipo y ropa de cama durante el proceso.</figcaption></figure>
+</div></section>
+<section class="h-sec h-oscuro" id="proceso"><div class="h-wrap">
+ <span class="h-eyebrow">Cómo funciona</span>
+ <h2>Tres pasos, sin vueltas</h2>
+ <ol class="h-pasos">
+  <li><b>1</b><h3>Complete el formulario</h3><p>Dos pasos cortos: el tipo de operación que representa y sus datos de contacto.</p></li>
+  <li><b>2</b><h3>Revisamos su operación</h3><p>Analizamos el tipo de propiedad, el tamaño y el área donde está la necesidad principal antes de llamarlo.</p></li>
+  <li><b>3</b><h3>Le contactamos con una recomendación</h3><p>Un asesor le presenta una propuesta de productos y de abastecimiento alineada a su operación.</p></li>
+ </ol></div></section>
+<section class="h-sec"><div class="h-wrap"><figure class="h-foto h-foto-ancha"><span>Foto pendiente</span><figcaption>Operación hotelera profesional: housekeeping, cocina o áreas comunes durante el servicio.</figcaption></figure></div></section>
+<section class="h-sec h-oscuro h-cta"><div class="h-wrap centrado">
+ <h2>Solicite asesoría para su operación</h2>
+ <p class="h-lead">Compártanos sus datos y nuestro equipo revisará si las soluciones de Solquisa se ajustan a las necesidades de su hotel.</p>
+ <a class="h-boton h-boton-blanco" href="#formulario">Solicitar asesoría →</a>
+</div></section>
+</main>
+<footer class="h-footer"><div class="h-wrap">
+ <img src="img/logo-solquisa.png" alt="Solquisa">
+ <nav><a href="contacto.html">Contacto</a><a href="#">Política de privacidad</a><a href="#">Términos</a></nav>
+ <p>© 2026 Solquisa. Innovación química. Todos los derechos reservados.</p>
+</div></footer>
+<script src="js/hoteleria.js"></script>
+</body></html>
