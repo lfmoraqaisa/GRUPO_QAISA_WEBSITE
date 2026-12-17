@@ -1,0 +1,94 @@
+/*
+  SITIO BASE: imita lo que Squarespace 7.1 hace solo con Estilos del sitio.
+  Esto NO se pega en Squarespace. Equivale a configurar en el panel:
+    Fuentes  : Encabezados Poppins 600, Párrafos Poppins 400, Botones Poppins 600 (14 px)
+    Colores  : paleta de abajo (medida en los vectores del PDF de Figma)
+    Botones  : rectángulo redondeado (radio 7 px), relleno; principal gris #C8C8C8, secundario blanco
+    Header   : transparente sobre la primera sección; logo a la izquierda, menú a la derecha
+  Las clases (page-section, header-nav-item, user-items-list, list-item, sqs-block-button-element,
+  form-wrapper, field-element...) son las que genera Squarespace, para que squarespace-custom.css
+  funcione igual allá.
+*/
+:root{
+  color-scheme:light;
+  /* Paleta exacta del PDF */
+  --teal:#00A39A;          /* franjas, títulos de sección, país resaltado del mapa */
+  --teal-osc:#00635E;      /* enlaces "← Todas las líneas", pines del mapa */
+  --teal-claro:#7FCFC8;    /* resto de países del mapa */
+  --menta:#F1F8F7;         /* fondo de secciones claras */
+  --gris-seccion:#F4F5F5;  /* fondo bajo las tarjetas de servicios */
+  --gris-valores:#F0F3F3;  /* fondo de Misión / Visión */
+  --borde-cta:#C9E0DE;     /* borde de las cajas de llamada a la acción */
+  --borde-campo:#D6D6D6;
+  --texto:#111111;
+  --texto-2:#383838;       /* tarjetas de línea (Descripción, Beneficios) */
+  --texto-3:#41484A;       /* párrafo de Cobertura */
+  --texto-4:#4A4A4A;       /* enlaces del pie */
+  --verde-texto:#173634;   /* países de Cobertura */
+  --gris-boton:#C8C8C8;
+  --gris-icono:#5E5E5E;
+  --ancho:1232px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:40px;background:#fff;color:var(--texto);font:400 16px/1.55 "Poppins",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif;font-weight:600;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,4.9vw,70px)}
+h2{font-size:clamp(26px,3vw,44px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid #7FCFC8;outline-offset:2px}
+
+/* Secciones (cada .page-section es una sección de Squarespace) */
+.page-section{position:relative;padding:clamp(48px,5.5vw,80px) max(5vw,20px)}
+.content{max-width:var(--ancho);margin:0 auto;position:relative;z-index:1}
+.section-background{position:absolute;inset:0;z-index:0;overflow:hidden}
+.section-background img{width:100%;height:100%;object-fit:cover}
+.centrado{text-align:center}
+
+/* Botones nativos (Estilos del sitio › Botones) */
+.sqs-block-button-element{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:0 19px;border-radius:7px;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:filter .2s,background-color .2s}
+.sqs-block-button-element:hover{filter:brightness(.94)}
+.sqs-button-element--primary{background:var(--gris-boton);color:var(--texto)}
+.sqs-button-element--secondary{background:#fff;color:var(--texto)}
+.sqs-button-element--tertiary{background:#6B6B6B;color:#fff}
+
+/* Header nativo transparente */
+.header{position:absolute;top:0;left:0;right:0;z-index:30;padding:22px max(5vw,20px) 0}
+.header-inner{max-width:var(--ancho);margin:0 auto;display:flex;align-items:center;gap:29px;padding-left:10px}
+.header-title-logo{color:#fff;margin-right:auto}
+.header-title-logo .logo{width:110px;height:auto}
+.header-nav-list{display:flex;gap:29px;list-style:none;margin:0;padding:0}
+.header-nav-item>a{color:#fff;text-decoration:none;font:600 clamp(17px,1.5vw,22px)/1.2 "Poppins",sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.35);padding:4px 0;border-bottom:2px solid transparent}
+.header-nav-item>a:hover{border-color:rgba(255,255,255,.8)}
+.header-search{width:44px;height:44px;border-radius:50%;background:#343434;display:grid;place-items:center;color:#fff;flex:none}
+.header-search svg{width:18px;height:18px;fill:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;padding:10px;cursor:pointer}
+.burger span{display:block;height:2px;background:#fff;margin:5px 0;border-radius:2px}
+
+/* Formularios nativos */
+.form-wrapper form{display:grid;gap:16px}
+.form-item label{display:block;font:600 14px/1.3 "Poppins",sans-serif;margin-bottom:8px;color:var(--texto)}
+.field-element{width:100%;font:400 15px/1.4 "Poppins",sans-serif;padding:12px 14px;border:1px solid var(--borde-campo);border-radius:5px;background:#fff;color:var(--texto)}
+.field-element:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+textarea.field-element{min-height:102px;resize:vertical}
+.form-submit-button{justify-self:start;background:#8C8C8C;color:#fff}
+
+/* Barra del prototipo (no existe en Squarespace) */
+.proto-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;box-shadow:0 -4px 14px rgba(0,0,0,.2);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#1b1b1b;color:#ddd;font:500 12.5px/1 "Poppins",sans-serif;padding:10px 16px;min-height:34px}
+.proto-bar b{color:#7FCFC8;margin-right:6px}
+.proto-bar a{color:#fff;text-decoration:none;opacity:.85}
+.proto-bar a:hover{opacity:1;text-decoration:underline}
+
+@media (max-width:900px){
+  .header-inner{gap:12px}
+  .burger{display:block}
+  .header-nav{position:absolute;top:100%;left:0;right:0;background:#00635E;display:none;padding:12px 24px 20px}
+  .header-nav.abierto{display:block}
+  .header-nav-list{flex-direction:column;gap:14px}
+  .header{padding-bottom:12px}
+  .header-inner{position:static}
+  .header-title-logo .logo{width:86px}
+}
